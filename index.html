@@ -497,7 +497,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 }
 
 /* Soft dark halo behind text blocks so info stays readable over the bright photo */
-#couple .content::before,#scripture .content::before,#savedate .content::before,
+#couple .content::before,#savedate .content::before,
 #venues .content::before,#countdown .content::before{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 95% 62% at 50% 50%, rgba(22,18,10,0.5) 0%, rgba(22,18,10,0.34) 55%, rgba(22,18,10,0) 100%);
@@ -547,135 +547,120 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
    ============================================================ */
 #couple .bg-media{ object-position:center 30%; }
 #couple .bg-scrim{
-  background:linear-gradient(180deg, rgba(46,42,34,0.23) 0%, rgba(46,42,34,0.18) 26%, rgba(46,42,34,0.23) 55%, rgba(30,26,18,0.41) 100%);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 46%, rgba(20,17,10,0.18) 0%, rgba(20,17,10,0.50) 78%, rgba(20,17,10,0.68) 100%),
+    linear-gradient(180deg, rgba(46,42,34,0.12) 0%, rgba(46,42,34,0.26) 100%);
 }
 #couple .content{
-  padding:80px 26px 64px;
+  padding:68px 26px 52px;
   justify-content:center;
   align-items:center;
-  gap:10px;
+  gap:0;
 }
 #couple .couple-head{
   text-align:center;color:var(--ivory);margin-bottom:4px;
 }
 #couple .couple-head h2{
-  font-family:var(--font-display);font-style:normal;font-size:28px;margin:8px 0 4px;color:var(--ivory);
-  font-weight:600;letter-spacing:0.02em;
+  font-family:var(--font-display);font-style:normal;font-size:25px;margin:7px 0 12px;color:var(--ivory);
+  font-weight:500;letter-spacing:0.02em;
   text-shadow:0 2px 8px rgba(0,0,0,0.8), 0 3px 20px rgba(0,0,0,0.6);
 }
-.couple-card{
+.couple-invitation{
+  position:relative;
   text-align:center;
   color:var(--ivory);
-  padding:10px 4px 6px;
   width:100%;
-  max-width:340px;
+  max-width:390px;
+  padding:18px 22px 20px;
+  border-top:1px solid rgba(217,190,139,0.72);
+  border-bottom:1px solid rgba(217,190,139,0.72);
+  background:rgba(20,17,10,0.22);
+  backdrop-filter:blur(2px);
 }
-.couple-card .who{
-  font-family:var(--font-label);
-  font-size:11px;
-  letter-spacing:0.35em;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  margin-bottom:10px;
-  text-shadow:0 2px 6px rgba(0,0,0,0.9), 0 3px 16px rgba(0,0,0,0.7);
+.couple-invitation::before,
+.couple-invitation::after{
+  content:'';
+  position:absolute;
+  left:50%;
+  width:58px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  transform:translateX(-50%);
 }
-.couple-card .name{
+.couple-invitation::before{top:-4px;}
+.couple-invitation::after{bottom:-4px;}
+.couple-invitation .invite-line{
+  max-width:310px;
+  margin:0 auto 12px;
+  font-family:var(--font-body);
+  font-size:clamp(15.5px,4.4vw,17.5px);
+  line-height:1.45;
+  color:var(--ivory-deep);
+  text-shadow:0 2px 8px rgba(0,0,0,0.82);
+}
+.couple-invitation .names{
   font-family:var(--font-display);
   font-style:normal;
-  font-weight:600;
-  font-size:clamp(25px,7.6vw,32px);
-  line-height:1.2;
+  font-weight:500;
+  font-size:clamp(30px,9vw,38px);
+  line-height:1;
   color:var(--ivory);
-  margin:0 auto 12px;
-  max-width:320px;
-  text-wrap:balance;
+  margin:2px auto 14px;
   letter-spacing:0.02em;
   text-shadow:0 3px 12px rgba(0,0,0,0.8), 0 4px 24px rgba(0,0,0,0.6);
 }
-.couple-card .parent-line .pn{display:block;font-weight:500;}
-.couple-card .parent-line .amp{display:block;font-size:.85em;color:var(--gold-soft);margin:1px 0;}
-.couple-card .parent-line{
-  font-family:var(--font-body);
-  font-style:italic;
-  font-size:clamp(16px,4.6vw,18px);
-  color:var(--ivory);
-  margin-bottom:10px;
-  line-height:1.5;
-  text-shadow:0 2px 10px rgba(0,0,0,0.8), 0 3px 18px rgba(0,0,0,0.6);
-}
-.couple-card .address{
-  font-family:var(--font-label);
-  font-size:11.5px;
-  letter-spacing:0.16em;
-  text-transform:uppercase;
-  color:var(--ivory);
-  line-height:1.7;
-  text-shadow:0 2px 10px rgba(0,0,0,0.8), 0 3px 18px rgba(0,0,0,0.6);
-}
-.couple-divider{
-  display:flex;align-items:center;justify-content:center;gap:12px;
+.couple-invitation .names .with{
+  display:block;
+  font-family:var(--font-script);
+  font-size:.72em;
+  line-height:1.12;
   color:var(--gold-soft);
-  font-family:var(--font-display);font-style:italic;font-size:18px;
-  margin:4px 0;
+  margin:3px 0;
 }
-.couple-divider .ln{width:30px;height:1px;background:var(--gold);opacity:.7;}
-
-/* ============================================================
-   04b SCRIPTURE / INVITATION
-   ============================================================ */
-#scripture .bg-media{ object-position:center 40%; }
-#scripture .bg-scrim{
-  background:linear-gradient(180deg, rgba(46,42,34,0.23) 0%, rgba(46,42,34,0.18) 26%, rgba(46,42,34,0.23) 55%, rgba(30,26,18,0.41) 100%);
+.family-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);
+  align-items:start;
+  gap:12px;
+  margin:14px 0 12px;
 }
-#scripture .content{
-  align-items:center;justify-content:center;text-align:center;color:var(--ivory);
-  padding:84px 26px 68px;
+.family-grid .rule{
+  width:1px;
+  height:100%;
+  min-height:82px;
+  background:linear-gradient(transparent, rgba(217,190,139,0.65), transparent);
 }
-.verse{
-  font-family:var(--font-display);
-  font-style:italic;
-  font-size:clamp(18px,5.1vw,22px);
-  line-height:1.6;
+.family{
+  min-width:0;
+  font-family:var(--font-body);
+  font-size:clamp(14px,4vw,16px);
+  line-height:1.38;
   color:var(--ivory);
-  max-width:340px;
-  margin:0;
-  text-shadow:0 2px 8px rgba(0,0,0,0.85), 0 3px 22px rgba(0,0,0,0.6);
+  text-shadow:0 2px 8px rgba(0,0,0,0.78);
 }
-.verse-ref{
-  margin-top:14px;
+.family .role{
+  display:block;
+  margin-bottom:5px;
   font-family:var(--font-label);
+  font-size:9.5px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+}
+.family strong{
+  display:block;
   font-weight:500;
-  font-size:12px;
-  letter-spacing:0.3em;
-  padding-left:0.3em;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  text-shadow:0 1px 4px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.7);
+  margin-bottom:2px;
 }
-.invite-copy{
-  font-family:var(--font-body);
-  font-size:clamp(17px,4.8vw,19px);
-  line-height:1.6;
-  color:var(--ivory);
+.couple-invitation .ceremony-line{
+  margin:10px auto 0;
   max-width:300px;
-  margin:0;
-  text-shadow:0 1px 6px rgba(0,0,0,0.85), 0 2px 18px rgba(0,0,0,0.6);
-}
-.invite-copy.em{font-style:italic;color:var(--champagne);}
-.invite-names-block{
-  font-family:var(--font-display);
-  font-style:normal;
-  font-weight:600;
-  font-size:clamp(22px,6.6vw,27px);
-  line-height:1.3;
+  font-family:var(--font-body);
+  font-size:clamp(15px,4.2vw,17px);
+  line-height:1.42;
   color:var(--ivory);
-  max-width:320px;
-  margin:14px 0;
-  text-wrap:balance;
-  letter-spacing:0.02em;
-  text-shadow:0 2px 8px rgba(0,0,0,0.85), 0 3px 22px rgba(0,0,0,0.6);
+  text-shadow:0 2px 8px rgba(0,0,0,0.82);
 }
-.invite-names-block .amp{display:block;color:var(--gold-soft);font-size:.8em;margin:2px 0;}
 
 /* ============================================================
    05 SAVE THE DATE
@@ -1130,46 +1115,27 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
     <div class="bg-scrim"></div>
     <div class="content">
       <div class="couple-head reveal" style="--i:0">
-        <div class="eyebrow">The Couple</div>
-        <h2>Shinto &amp; Rainy</h2>
+        <div class="eyebrow">Together in God's Grace</div>
+        <h2>A Day of Sacred Promise</h2>
       </div>
-
-      <div class="couple-card reveal" style="--i:1">
-        <div class="who">The Groom</div>
-        <div class="name">Shinto</div>
-        <div class="parent-line">S/o.<span class="pn">Mrs. Bincy Joseph</span><span class="amp">&amp;</span><span class="pn">Late Mr. Joseph T. P</span></div>
-        <div class="address">Tharayil House, Nelluvai<br>Thrissur &ndash; 680584<br>Contact: <a href="tel:+919446762235">9446762235</a></div>
+      <div class="couple-invitation reveal" style="--i:1">
+        <p class="invite-line">With the blessings of our families, we joyfully invite you to celebrate the marriage of</p>
+        <div class="names">Shinto<span class="with">with</span>Rainy</div>
+        <div class="family-grid">
+          <div class="family">
+            <span class="role">Groom's family</span>
+            <strong>Bincy Joseph</strong>
+            <strong>Late Joseph T. P.</strong>
+          </div>
+          <span class="rule" aria-hidden="true"></span>
+          <div class="family">
+            <span class="role">Bride's family</span>
+            <strong>Elsy Kuriyakose</strong>
+            <strong>Kuriyakose K. D.</strong>
+          </div>
+        </div>
+        <p class="ceremony-line">Monday, 11th January 2027<br>at 10:30 AM &middot; Sacred Heart Forane Church, Erumapetty</p>
       </div>
-
-      <div class="couple-divider reveal" style="--i:2">
-        <span class="ln"></span><span>&amp;</span><span class="ln"></span>
-      </div>
-
-      <div class="couple-card reveal" style="--i:3">
-        <div class="who">The Bride</div>
-        <div class="name">Rainy</div>
-        <div class="parent-line">D/o.<span class="pn">Mrs. Elsy Kuriyakose</span><span class="amp">&amp;</span><span class="pn">Mr. Kuriyakose K. D</span></div>
-        <div class="address">Kakkassery House, Parappur<br>Thrissur &ndash; 680552</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       04 — SCRIPTURE / INVITATION
-  ============================================================ -->
-  <section class="page imgpage theme-tuscan" id="scripture">
-    <div class="page-frame"></div>
-    <img class="bg-media" src="assets/bg-tuscan.jpg" alt="">
-    <div class="bg-scrim"></div>
-    <div class="content">
-      <p class="verse reveal" style="--i:0">&ldquo;It is not good for the man to live alone, I will make a suitable companion to help him.&rdquo;</p>
-      <div class="verse-ref reveal" style="--i:1">Genesis 2:18</div>
-      <div class="divider reveal" style="--i:2"></div>
-      <p class="invite-copy em reveal" style="--i:3">Mrs. Bincy Joseph &amp; Late Mr. Joseph T. P</p>
-      <p class="invite-copy reveal" style="--i:4">Cordially invite you with family to grace the occasion of the marriage of our beloved son</p>
-      <div class="invite-names-block reveal" style="--i:5">Shinto<span class="amp">with</span>Rainy</div>
-      <p class="invite-copy em reveal" style="--i:6">D/o. Mrs. Elsy Kuriyakose &amp; Mr. Kuriyakose K. D</p>
-      <p class="invite-copy reveal" style="--i:7;margin-top:14px">Which will D.V. be solemnized on Monday, 11th January 2027, at 10:30 AM at Sacred Heart Forane Church, Erumapetty.</p>
     </div>
   </section>
 
