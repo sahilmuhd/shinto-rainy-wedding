@@ -56,29 +56,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let settled = false;
     let guard = null;
-    const proceed = () => {
+    const proceed = (afterVideo) => {
       if (settled) return;
       settled = true;
       clearTimeout(guard);
-      finishOpening();
+      if (afterVideo === true){
+        // Video holds on its last frame; fade the couple's details in over it, hold, then go to the hero.
+        openSection.classList.add('ended');
+        setTimeout(finishOpening, 4200);
+      } else {
+        finishOpening(); // playback problem: skip straight to the hero
+      }
     };
 
     // No fixed timer: the transition is driven by the video's own `ended` event.
     // The guards below only cover playback failures (error, blocked play, never starting, long stall).
-    openingVideo.addEventListener('ended', proceed, { once: true });
-    openingVideo.addEventListener('error', proceed, { once: true });
+    openingVideo.addEventListener('ended', () => proceed(true), { once: true });
+    openingVideo.addEventListener('error', () => proceed(), { once: true });
     openingVideo.addEventListener('playing', () => {
       openingVideo.style.opacity = '1';
       clearTimeout(guard);
     });
     openingVideo.addEventListener('waiting', () => {
       clearTimeout(guard);
-      guard = setTimeout(proceed, 8000);
+      guard = setTimeout(() => proceed(), 8000);
     });
 
     openingVideo.muted = true;
     openingVideo.currentTime = 0;
-    guard = setTimeout(proceed, 8000); // video never started
+    guard = setTimeout(() => proceed(), 8000); // video never started
 
     const playPromise = openingVideo.play();
     if (playPromise !== undefined){
