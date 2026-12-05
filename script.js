@@ -9,8 +9,8 @@ const CONFIG = {
 
   // "View Location" buttons. Paste the Google Maps share links for each venue here.
   // Leave as '' until you have the link: the button then stays hidden (no guessed/invented link).
-  ceremonyMapUrl: '',   // Sacred Heart Forane Church, Erumapetty
-  receptionMapUrl: ''   // Pearl Regency, Nelluvai
+  ceremonyMapUrl: 'https://maps.app.goo.gl/BeuUkZ2nv53qp36X9',   // Sacred Heart Forane Church, Erumapetty
+  receptionMapUrl: 'https://maps.app.goo.gl/qjp5UzHtVixjjxx36'   // Pearl Regency, Nelluvai
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -81,6 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(guard);
       guard = setTimeout(() => proceed(), 8000);
     });
+
+    const skipBtn = document.getElementById('skipBtn');
+    if (skipBtn) skipBtn.addEventListener('click', () => { openingVideo.pause(); proceed(); }, { once: true });
 
     openingVideo.muted = true;
     openingVideo.currentTime = 0;

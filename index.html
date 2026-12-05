@@ -348,6 +348,17 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   text-shadow:0 1px 2px rgba(255,248,228,0.7);
 }
 
+#skipBtn{
+  position:absolute;right:22px;bottom:26px;z-index:7;
+  font-family:var(--font-label);font-size:10px;letter-spacing:0.32em;text-transform:uppercase;
+  color:var(--ivory);background:rgba(20,17,10,0.45);
+  border:1px solid rgba(198,161,91,0.7);border-radius:20px;padding:8px 18px;
+  backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .6s ease;
+}
+#open.revealing #skipBtn{opacity:1;pointer-events:auto;}
+#open.ended #skipBtn,#open.opened #skipBtn{opacity:0;pointer-events:none;}
+
 #open.opened{
   animation:fadeOutOpen 1.2s ease forwards;
   pointer-events:none;
@@ -1060,6 +1071,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
       <source src="assets/opening.mp4" type="video/mp4">
     </video>
     <div class="bg-scrim"></div>
+    <button id="skipBtn" type="button" aria-label="Skip opening video">Skip</button>
     <div class="end-details">
       <div class="end-eyebrow">The Wedding Of</div>
       <div class="end-name">Shinto</div>
