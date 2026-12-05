@@ -24,4 +24,4 @@ Static site (plain HTML/CSS/JS, no build step). Deploy the folder as-is on Verce
 3. If the video errors, is blocked, or never starts, the page goes straight to the final-frame hero with the names.
 
 ## Before publishing
-Site URL in the meta tags (canonical, og:url, og:image, twitter:image) is `https://shinto-rainy.vercel.app/` — change it in index.html if the final domain is different (the OG image must be an absolute URL).
+Site URL in the meta tags (canonical, og:url, og:image, twitter:image) is `https://shinto-rainy-wedding.vercel.app/` — change it in index.html if the final domain is different (the OG image must be an absolute URL).

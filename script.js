@@ -24,8 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let opened = false;
 
-  // Preload + decode the final-frame hero image before the opening video ever plays,
-  // so the hand-off from video to still can never show a blank frame.
+  // Preload + decode the hero poster before the opening video plays so the hand-off never flashes blank.
   const heroImg = new Image();
   heroImg.src = heroPoster.getAttribute('src');
   const heroReady = (heroImg.decode
@@ -34,9 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
   ).catch(() => {});
 
   function finishOpening(){
-    // The hero image is identical to the video's last frame, so fading the overlay out
-    // over it is visually seamless; the names then fade in on top.
+    // Fade the opening overlay out over the hero (looping dancing video); the names then fade in.
     heroReady.then(() => {
+      const hv = document.getElementById('heroVideo');
+      hv.play().then(() => { hv.style.opacity = '1'; }).catch(() => { /* poster stays */ });
       openSection.classList.add('opened');
       setTimeout(() => heroSection.classList.add('names-in'), 300);
       setTimeout(() => {
